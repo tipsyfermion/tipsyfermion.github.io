@@ -1,0 +1,31 @@
+{% assign post = include.post %}
+{% if post.title contains "$" %}
+  {% assign title = post.title | escape %}
+  {% comment %}Plain subscripts become <sub> so a formula cannot break across lines; anything fancier is left to MathJax.{% endcomment %}
+  {% assign subbed = title | replace: "$_{", "<sub>" | replace: "}$", "</sub>" | replace: "$_", "<sub>" | replace: "$", "</sub>" %}
+  {% unless subbed contains "^" or subbed contains "\" or subbed contains "{" %}{% assign title = subbed %}{% endunless %}
+{% else %}
+  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" | strip %}
+{% endif %}
+{% assign year = post.date | date: "%Y" %}
+{% assign venue = post.venue | replace: "\&", "&" %}
+{% if venue == nil or venue == "" %}
+  {% if post.doi contains "arXiv" %}{% assign venue = "arXiv" %}{% else %}{% assign venue = "Preprint" %}{% endif %}
+{% endif %}
+{% assign doi = post.doi | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "doi:" | strip %}
+{% assign abstract = site.data.abstracts[post.doi] %}
+{% capture paper_link %}{% if doi != "" %}<a href="https://doi.org/{{ doi }}" rel="nofollow noopener" target="_blank">Read paper</a>{% endif %}{% endcapture %}
+<li class="card{% if abstract %} card--flip{% endif %}" id="{{ post.slug | slugify }}" data-search="{{ post.title | escape }} {{ post.authors | escape }} {{ venue | escape }} {{ year }} {{ abstract | strip_html | escape_once }}">
+  {% if abstract %}<div class="card__inner"><div class="card__face card__face--front">{% endif %}
+  <p class="card__meta">{{ include.number }}. <i>{{ venue | escape }}</i>, {{ year }}</p>
+  <h3 class="card__title">{{ title }}</h3>
+  {% if post.authors %}<div class="card__text">{{ post.authors | markdownify }}</div>{% endif %}
+  <p class="card__footer">{% if abstract %}<button type="button" class="card__flip" data-flip="back">Abstract</button>{% endif %}{{ paper_link }}</p>
+  {% if abstract %}</div>
+  <div class="card__face card__face--back">
+    <p class="card__meta">Abstract</p>
+    <p class="card__back-title">{{ title }}</p>
+    <div class="card__text card__abstract"><p>{{ abstract }}</p></div>
+    <p class="card__footer"><button type="button" class="card__flip" data-flip="front">Back to title</button>{{ paper_link }}</p>
+  </div></div>{% endif %}
+</li>

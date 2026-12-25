@@ -11,30 +11,20 @@ author_profile: true
 
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    <h2>{{ category[1].title }}</h2><hr />
-    {% assign section_has_posts = false %}
-    {% assign section_number = 0 %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% assign section_has_posts = true %}
-      {% assign section_number = section_number | plus: 1 %}
-      {% capture number_prefix %}{{ section_number }}.{% endcapture %}
-      {% include archive-single.html number_prefix=number_prefix no_permalink=true %}
-    {% endfor %}
-    {% unless section_has_posts %}
-      <p>No entries yet.</p>
-    {% endunless %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html no_permalink=true %}
-  {% endfor %}
-{% endif %}
+<div class="card-filter" hidden>
+  <label for="paper-filter">Search papers</label>
+  <input type="search" id="paper-filter" placeholder="Title, author, journal, year or abstract" autocomplete="off">
+  <p class="card-filter__status" role="status"></p>
+</div>
 
-
-
+{% for category in site.publication_category %}
+  {% assign papers = site.publications | where: "category", category[0] | reverse %}
+  {% if papers.size > 0 %}
+  <section class="card-section">
+    <h2>{{ category[1].title }}</h2>
+    <ol class="card-list">
+      {% for post in papers %}{% include publication-card.html post=post number=forloop.index %}{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+{% endfor %}

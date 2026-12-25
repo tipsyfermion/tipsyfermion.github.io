@@ -14,7 +14,7 @@ main:
   - title: "Publications"
     url: /publications/
 
-  - title: "Incoming"
+  - title: "Talks"
     url: /talks/    
 
   #- title: "Teaching"
@@ -23,8 +23,8 @@ main:
   #- title: "Portfolio"
   #  url: /portfolio/
         
-  - title: "Incoming"
-    url: /year-archive/
+  #- title: "News"
+  #  url: /news/
     
   - title: "CV"
     url: /files/Debaditya_CV.pdf
