@@ -1,8 +1,18 @@
 ---
 layout: archive
-title: "Incoming"
+title: "Talks"
 permalink: /talks/
 author_profile: true
 ---
 
-<p>Incoming.</p>
+{% include base_path %}
+
+{% assign talks_by_year = site.talks | sort: "date" | reverse | group_by_exp: "talk", "talk.date | date: '%Y'" %}
+{% for year in talks_by_year %}
+<section class="card-section">
+  <h2>{{ year.name }}</h2>
+  <ol class="card-list">
+    {% for post in year.items %}{% include talk-card.html post=post %}{% endfor %}
+  </ol>
+</section>
+{% endfor %}

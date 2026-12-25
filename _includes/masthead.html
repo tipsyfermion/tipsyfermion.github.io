@@ -18,7 +18,10 @@
               <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
             </li>
           {% endfor %}
-          <li id="theme-toggle" class="masthead__menu-item persist tail">
+          <li id="search-toggle" class="masthead__menu-item persist tail">
+            <a role="button" tabindex="0" aria-label="Search this site" title="Search (press /)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a>
+          </li>
+          <li id="theme-toggle" class="masthead__menu-item persist">
             <a role="button" aria-labelledby="theme-icon"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></a>
           </li>
         </ul>
@@ -27,3 +30,12 @@
     </div>
   </div>
 </div>
+
+<dialog id="site-search" aria-label="Search this site">
+  <div class="site-search__bar">
+    <input type="search" id="site-search-input" placeholder="Search papers, talks and pages" aria-label="Search papers, talks and pages" autocomplete="off">
+    <button type="button" id="site-search-close">Close</button>
+  </div>
+  <p id="site-search-status" role="status"></p>
+  <ul id="site-search-results"></ul>
+</dialog>

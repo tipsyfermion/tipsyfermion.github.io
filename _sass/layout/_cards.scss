@@ -1,0 +1,250 @@
+/* ==========================================================================
+   CARDS (papers and talks) and the filter box above them
+   ========================================================================== */
+
+:root {
+  --card-bg: #fff;
+  --card-border: #dfe3e6;
+  --card-muted: #5b6469;
+  --card-accent: #246b7d;
+  --card-award-bg: #fdf1d3;
+  --card-award-text: #6b4a00;
+}
+
+html[data-theme="dark"] {
+  --card-bg: #505050;
+  --card-border: #6a6a6a;
+  --card-muted: #d3d6d8;
+  --card-accent: #7fd3e6;
+  --card-award-bg: #5f5230;
+  --card-award-text: #ffe3a0;
+}
+
+.card-section {
+  margin-top: 2rem;
+
+  > h2 {
+    margin: 0 0 0.75rem;
+  }
+}
+
+.card-list {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.25rem 1.125rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  overflow-wrap: break-word;
+  scroll-margin-top: 90px;
+  transition: border-color 0.15s ease-in-out;
+
+  &:hover,
+  &:target {
+    border-color: var(--card-accent);
+  }
+
+  &:target {
+    box-shadow: 0 0 0 1px var(--card-accent);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--card-accent);
+  }
+}
+
+.card__meta {
+  color: var(--card-muted);
+  font-size: 0.875rem;
+}
+
+.card .card__title {
+  margin: 0.25rem 0 0.4rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--card-accent);
+      text-decoration: underline;
+    }
+  }
+}
+
+.card__text {
+  color: var(--card-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+
+  strong {
+    color: var(--global-text-color);
+  }
+
+  p + p {
+    margin-top: 0.35rem;
+  }
+}
+
+.card .card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.9375rem;
+}
+
+.card__award {
+  padding: 0.125rem 0.6rem;
+  color: var(--card-award-text);
+  background: var(--card-award-bg);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Paper cards turn over to show the abstract. The two faces share one box; the
+   script sets its height, so each card is only as tall as the side being shown.
+   Without JavaScript both sides are simply shown one after the other. */
+.card__flip {
+  padding: 0;
+  color: var(--card-accent);
+  background: none;
+  border: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.card__back-title {
+  color: var(--global-text-color);
+  font-family: $header-font-family;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.card .card__abstract {
+  margin-top: 0.5rem;
+  color: var(--global-text-color);
+}
+
+.card--flip.is-ready {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  perspective: 1600px;
+  cursor: pointer;
+
+  .card__inner {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease, height 0.5s ease;
+  }
+
+  .card__face {
+    box-sizing: border-box;
+    padding: 1rem 1.25rem 1.125rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    backface-visibility: hidden;
+    transition: border-color 0.15s ease-in-out;
+  }
+
+  /* The side facing away is taken out of the flow and stretched to the box */
+  .card__face--back,
+  &.is-flipped .card__face--front {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    min-height: 100%;
+  }
+
+  .card__face--back {
+    transform: rotateY(180deg);
+  }
+
+  &.is-flipped .card__inner {
+    transform: rotateY(180deg);
+  }
+
+  &.is-flipped .card__face--back {
+    position: relative;
+  }
+
+  &:hover .card__face,
+  &:target .card__face {
+    border-color: var(--card-accent);
+  }
+
+  &:target .card__face {
+    box-shadow: 0 0 0 1px var(--card-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--flip.is-ready .card__inner {
+    transition: none;
+  }
+}
+
+.card-filter {
+  margin-top: 1.5rem;
+
+  label {
+    font-weight: 600;
+  }
+
+  input {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.6rem 0.75rem;
+    color: var(--global-text-color);
+    background: var(--card-bg);
+    border: 1px solid var(--card-muted);
+    font-size: 1rem;
+  }
+}
+
+.card-filter + .card-section {
+  margin-top: 0.5rem;
+}
+
+.card-filter__status {
+  min-height: 1.5em;
+  margin: 0.35rem 0 0;
+  color: var(--card-muted);
+  font-size: 0.875rem;
+}
+
+/* "display: grid" and friends would otherwise beat the hidden attribute */
+.card[hidden],
+.card-section[hidden],
+.card-filter[hidden] {
+  display: none;
+}
+
+.card-filter input::placeholder,
+#site-search input::placeholder {
+  color: var(--card-muted);
+  opacity: 1;
+}

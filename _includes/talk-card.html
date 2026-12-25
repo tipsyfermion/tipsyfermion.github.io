@@ -1,0 +1,12 @@
+{% assign post = include.post %}
+<li class="card" id="{{ post.date | date: "%Y" }}-{{ post.slug | slugify }}">
+  <p class="card__meta">{% if post.date_text %}{{ post.date_text }}{% else %}{{ post.date | date: "%B %-d, %Y" }}{% endif %}, {{ post.location }}</p>
+  <h3 class="card__title">{{ post.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h3>
+  <div class="card__text"><p>{{ post.type }}, <i>{{ post.venue }}</i></p>{{ post.content | markdownify }}</div>
+  {% if post.award or post.paper %}
+  <p class="card__footer">
+    {% if post.award %}<span class="card__award"><i class="fa-solid fa-trophy" aria-hidden="true"></i> {{ post.award }}</span>{% endif %}
+    {% if post.paper %}<a href="{{ post.paper }}" rel="nofollow noopener" target="_blank">{{ post.paper_label | default: "Related paper" }}</a>{% endif %}
+  </p>
+  {% endif %}
+</li>

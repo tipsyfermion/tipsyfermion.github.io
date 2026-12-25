@@ -7,7 +7,7 @@ Personal academic website built on Jekyll (Academic Pages base), customized for 
 - Home/About page: `_pages/about.md`
 - Projects page: `_pages/projects.md`
 - Publications page: `_pages/publications.html`
-- Talks page placeholder: `_pages/talks.html`
+- Talks page: `_pages/talks.html` (entries in `_talks/`)
 - Posts page placeholder: `_pages/year-archive.html`
 - CV download page: `_pages/cv.md`
 - Main navigation: `_data/navigation.yml`
